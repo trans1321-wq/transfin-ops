@@ -1635,6 +1635,11 @@ eCherha захищена від ботів (headless блокується, вх�
   - **Після:** перший цикл 12:33:37–12:35:21 `Active Queue polling succeeded checked=3 saved=18 errors=0`; кабінет 1 `observations=3 pages=1 badge=3`, **кабінет 2 `observations=14 complete=True reason=stable_card_identities_all_pages pages=2 badge=14`**, кабінет 3 `observations=1 badge=1`. AC0953HA тепер у «Черзі»: Ягодин · порожні, в'їзд орієнтовно 22.12 05:44 — постановка 146 насправді вдалась.
   - **Відкат:** `git -C ~/Projects/backend-worker reset --keep 2c4c6fb` + `restart_when_idle.sh --wait 20`.
 
+- **Розгортання f26edaf — e-TOLL: заїзд перед нічною стоянкою не губиться (13.12, 23:00 Київ):** власник: «Так, коміть і розгортай». Reviewer ОК (`.review/ok-f26edaf…`). Push `c63dcde..f26edaf` в ui; сервер `77a16b9 → f26edaf` (`git merge --ff-only`), `transfin.service` перезапущено о 21:00 UTC. Разом поїхав код єЧерги, що вже був у ui і у воркері: `048d242` «Стати в чергу», `4e6965a` «Активні черги» з усіх сторінок. Міграцій немає. Перевірки: `is-active` active, `/health` (з Host) 200, https://transfin.uk 200, `/api/etoll/toll-checks` без входу 401, `journalctl -u transfin.service` і `transfin-etoll-period.service` — 0 помилок.
+  - **Сухий прогін §16** (`--dry-run --day 2026-12-12 --wialon-messages`, `transfin`, `MemoryMax=768M`, read-only): exit 0, `privileges_ok: true`; 12 тягачів, 55 ділянок — 53 оплачено, 0 неоплачено, 2 «⏳» (AC6545HH); tekson 11 тягачів / wialon 10, однаково 53/0/2; 48,6 с, пік 103 МБ.
+  - **AC7855HP** (той самий прогін за 10.12 і 11.12): 10.12 — «Załuski -- Kroczewo» тепер знайдено (заїзд 21:33 UTC, стоянка до 08:21 UTC, покриття 0,75/0,92), «⏳» замість втраченого; трек дочитано до 12.12 00:00 PL. 11.12 — розрив `free_road_gps` зник; «Łomna -- Sadowa» ранкова — `late_batch_recheck`, повторна — неоплачено. Старі збережені перевірки 10–11.12 не переписувались.
+  - Тимчасові файли на сервері (`/tmp/dry1*.json`, `/tmp/sec_ac7855.py`) видалено. Сесії попереджено до і після.
+  - **Відкат:** `cd /home/transfin/backend && sudo -u transfin git reset --hard 77a16b9 && systemctl restart transfin.service`.
 ## 7. Чекає на власника
 
 - AC2284BH: наш старий тягач, свідомо в IKK ВОТРАНС для мобільного застосунку e-TOLL — на сторінці e-TOLL натиснути «Навмисно в IKK» з поясненням. NU042183 (Транс Левел) — теж невідомий в IKK: вирішити.
